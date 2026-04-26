@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitGenius </title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div class="splash-logo">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <rect width="56" height="56" rx="16" fill="url(#splashGrad)"/>
+      <path d="M16 28L24 36L40 20" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="splashGrad" x1="0" y1="0" x2="56" y2="56">
+          <stop stop-color="#6C63FF"/>
+          <stop offset="1" stop-color="#3ECFCF"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="splash-title">HabitGenius</div>
+  <div class="splash-loader"><span></span><span></span><span></span></div>
+</div>
+
+<!-- App Shell -->
+<div id="app" class="hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="14" fill="url(#brandGrad)"/>
+          <path d="M16 28L24 36L40 20" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="56" y2="56">
+              <stop stop-color="#6C63FF"/>
+              <stop offset="1" stop-color="#3ECFCF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>HabitGenius</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+
+    <nav class="nav-menu">
+      <a class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-item" data-page="habits">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        My Habits
+      </a>
+      <a class="nav-item" data-page="analytics">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Analytics
+      </a>
+      <a class="nav-item" data-page="calendar">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendar
+      </a>
+      <a class="nav-item" data-page="achievements">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        Achievements
+      </a>
+      <a class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar" id="sidebarAvatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">User</div>
+          <div class="user-streak" id="sidebarStreak">🔥 0 day streak</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+          <svg viewBox="0 0 24 24" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="icon-btn" id="notifBtn" title="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <button class="fab-btn" id="addHabitBtn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Habit
+        </button>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="pages">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-inner">
+          <div class="greeting-block">
+            <h1 class="greeting" id="greetingText">Good morning, User 👋</h1>
+            <p class="greeting-sub" id="greetingDate"></p>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-card glass" data-anim="fadeUp">
+              <div class="stat-icon" style="background:linear-gradient(135deg,#6C63FF,#a78bfa)">🔥</div>
+              <div class="stat-val" id="statStreak">0</div>
+              <div class="stat-label">Day Streak</div>
+            </div>
+            <div class="stat-card glass" data-anim="fadeUp" style="animation-delay:.08s">
+              <div class="stat-icon" style="background:linear-gradient(135deg,#3ECFCF,#38bdf8)">✅</div>
+              <div class="stat-val" id="statToday">0/0</div>
+              <div class="stat-label">Done Today</div>
+            </div>
+            <div class="stat-card glass" data-anim="fadeUp" style="animation-delay:.16s">
+              <div class="stat-icon" style="background:linear-gradient(135deg,#f472b6,#f43f5e)">📈</div>
+              <div class="stat-val" id="statRate">0%</div>
+              <div class="stat-label">Completion</div>
+            </div>
+            <div class="stat-card glass" data-anim="fadeUp" style="animation-delay:.24s">
+              <div class="stat-icon" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)">🏆</div>
+              <div class="stat-val" id="statBest">0</div>
+              <div class="stat-label">Best Streak</div>
+            </div>
+          </div>
+
+          <!-- Today's Habits -->
+          <div class="section-header">
+            <h2 class="section-title">Today's Habits</h2>
+            <span class="section-badge" id="todayBadge">0 left</span>
+          </div>
+          <div class="habit-list" id="todayHabitList">
+            <div class="empty-state" id="todayEmpty">
+              <div class="empty-icon">🌱</div>
+              <p>No habits yet. Add your first habit!</p>
+            </div>
+          </div>
+
+          <!-- Weekly Progress -->
+          <div class="section-header" style="margin-top:32px">
+            <h2 class="section-title">Weekly Progress</h2>
+          </div>
+          <div class="week-chart glass" id="weekChart"></div>
+
+          <!-- Quote -->
+          <div class="quote-card glass" id="quoteCard">
+            <div class="quote-icon">💡</div>
+            <p class="quote-text" id="quoteText"></p>
+            <span class="quote-author" id="quoteAuthor"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HABITS PAGE -->
+      <section class="page" id="page-habits">
+        <div class="page-inner">
+          <div class="section-header">
+            <h2 class="section-title">All Habits</h2>
+            <div class="filter-tabs" id="habitFilter">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="daily">Daily</button>
+              <button class="filter-tab" data-filter="weekly">Weekly</button>
+            </div>
+          </div>
+          <div class="search-bar glass">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="habitSearch" placeholder="Search habits…" />
+          </div>
+          <div class="habit-grid" id="allHabitGrid">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p>No habits yet. Create one!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS PAGE -->
+      <section class="page" id="page-analytics">
+        <div class="page-inner">
+          <h2 class="section-title" style="margin-bottom:24px">Analytics</h2>
+          <div class="analytics-grid">
+            <div class="analytics-card glass wide" data-anim="fadeUp">
+              <h3>30-Day Completion Rate</h3>
+              <canvas id="lineChart" height="200"></canvas>
+            </div>
+            <div class="analytics-card glass" data-anim="fadeUp" style="animation-delay:.1s">
+              <h3>Habit Distribution</h3>
+              <canvas id="donutChart" height="200"></canvas>
+            </div>
+            <div class="analytics-card glass" data-anim="fadeUp" style="animation-delay:.2s">
+              <h3>Best Performing</h3>
+              <div id="topHabits"></div>
+            </div>
+            <div class="analytics-card glass wide" data-anim="fadeUp" style="animation-delay:.3s">
+              <h3>Heatmap — Last 90 Days</h3>
+              <div id="heatmap" class="heatmap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR PAGE -->
+      <section class="page" id="page-calendar">
+        <div class="page-inner">
+          <div class="section-header">
+            <h2 class="section-title">Calendar</h2>
+            <div class="cal-nav">
+              <button class="icon-btn" id="calPrev">‹</button>
+              <span id="calMonthLabel"></span>
+              <button class="icon-btn" id="calNext">›</button>
+            </div>
+          </div>
+          <div class="calendar-wrap glass" id="calendarWrap"></div>
+          <div class="cal-detail glass" id="calDetail" style="display:none">
+            <h3 id="calDetailDate"></h3>
+            <div id="calDetailHabits"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS PAGE -->
+      <section class="page" id="page-achievements">
+        <div class="page-inner">
+          <h2 class="section-title" style="margin-bottom:24px">Achievements</h2>
+          <div class="achievements-grid" id="achievementsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="page-settings">
+        <div class="page-inner">
+          <h2 class="section-title" style="margin-bottom:24px">Settings</h2>
+          <div class="settings-sections">
+            <div class="settings-card glass">
+              <h3>Profile</h3>
+              <div class="setting-row">
+                <label>Your Name</label>
+                <input type="text" id="settingName" class="setting-input" placeholder="Enter your name" />
+              </div>
+              <div class="setting-row">
+                <label>Daily Goal</label>
+                <input type="number" id="settingGoal" class="setting-input" min="1" max="20" value="3" />
+              </div>
+              <button class="btn-primary" id="saveProfile">Save Profile</button>
+            </div>
+            <div class="settings-card glass">
+              <h3>Preferences</h3>
+              <div class="setting-row toggle-row">
+                <label>Dark Mode</label>
+                <div class="toggle" id="darkModeToggle"><span></span></div>
+              </div>
+              <div class="setting-row toggle-row">
+                <label>Animations</label>
+                <div class="toggle active" id="animToggle"><span></span></div>
+              </div>
+              <div class="setting-row toggle-row">
+                <label>Sound Effects</label>
+                <div class="toggle" id="soundToggle"><span></span></div>
+              </div>
+              <div class="setting-row toggle-row">
+                <label>Motivational Quotes</label>
+                <div class="toggle active" id="quoteToggle"><span></span></div>
+              </div>
+            </div>
+            <div class="settings-card glass">
+              <h3>Data</h3>
+              <button class="btn-secondary" id="exportBtn">📤 Export Data (JSON)</button>
+              <button class="btn-secondary" id="importBtn">📥 Import Data</button>
+              <input type="file" id="importFile" accept=".json" style="display:none" />
+              <button class="btn-danger" id="resetBtn">🗑️ Reset All Data</button>
+            </div>
+            <div class="settings-card glass">
+              <h3>About</h3>
+              <p class="about-text" style="margin-top:8px;font-size:13px;opacity:.6">Built with precision, passion &amp; pixels. ✨</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /pages -->
+  </main>
+</div><!-- /app -->
+
+<!-- Modal: Add/Edit Habit -->
+<div class="modal-overlay" id="habitModal">
+  <div class="modal glass" id="habitModalBox">
+    <div class="modal-header">
+      <h2 id="modalTitle">New Habit</h2>
+      <button class="modal-close" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Habit Name *</label>
+        <input type="text" id="hName" placeholder="e.g. Morning Meditation" maxlength="50" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="hDesc" placeholder="Optional description" maxlength="100" />
+      </div>
+      <div class="form-group">
+        <label>Icon / Emoji</label>
+        <div class="emoji-picker" id="emojiPicker"></div>
+      </div>
+      <div class="form-group">
+        <label>Color Theme</label>
+        <div class="color-picker" id="colorPicker"></div>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <div class="chip-group" id="categoryChips"></div>
+      </div>
+      <div class="form-group">
+        <label>Frequency</label>
+        <div class="chip-group" id="freqChips"></div>
+      </div>
+      <div class="form-group" id="weekdayGroup" style="display:none">
+        <label>On Days</label>
+        <div class="day-picker" id="dayPicker"></div>
+      </div>
+      <div class="form-group">
+        <label>Reminder Time</label>
+        <input type="time" id="hTime" />
+      </div>
+      <div class="form-group">
+        <label>Target (times per day)</label>
+        <div class="counter-row">
+          <button class="counter-btn" id="countMinus">−</button>
+          <span id="countVal">1</span>
+          <button class="counter-btn" id="countPlus">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="cancelModal">Cancel</button>
+      <button class="btn-primary" id="saveHabit">Save Habit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notification Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Confetti Canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
